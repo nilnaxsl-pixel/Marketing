@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عروض وخصومات المشتركين</title>
+<meta name="claude:search" content="موقع عربي لعروض وخصومات المشتركين. يتصفح الزائر الفئات مثل المطاعم والكافيهات والفنادق، ويسجّل المشترك دخوله ليرى نسبة الحسم والهدايا، ويطلب الاستفادة من عرض فيحصل على رمز QR فريد لكل طلب يتحقق منه المحل. يشبه تطبيقات بطاقات الخصم والولاء، بمجسمات ثلاثية الأبعاد دوّارة (فندق وصالون وغيرها) وخلفية متحركة تتبع حركة الماوس ومشهد مختلف لكل فئة، ومتجاوب مع الجوال.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2430;--mut:#6b7686;--pri:#134f8a;--pri2:#e6eef7;--gold:#e0a21a;--bd:#e1e6ee;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--tx:#e8edf4;--mut:#9aa7b8;--pri:#5aa2e6;--pri2:#1d2c3f;--bd:#2a3748;--on:#0b1a2b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--tx:#e8edf4;--mut:#9aa7b8;--pri:#5aa2e6;--pri2:#1d2c3f;--bd:#2a3748;--on:#0b1a2b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#0b1a2b;color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.6}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;--mx:0;--my:0}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .9s}.sc.on{opacity:1}
+.sc>.g{position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b))}
+.ly{position:absolute;inset:-7%;transform:translate3d(calc(var(--mx)*var(--d)*-1px),calc(var(--my)*var(--d)*-1px),0);transition:transform .25s ease-out;will-change:transform}
+.fl{position:absolute;animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{to{translate:0 -22px}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px)}
+.ban{margin:-18px -18px 12px;height:110px;border-radius:16px 16px 0 0;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}
+.ban .i{position:absolute;color:#fff;opacity:.25}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header{background:rgba(10,30,56,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{font-size:18px;margin:0;display:flex;align-items:center;gap:8px}
+.i{width:22px;height:22px;flex:none}.inl{display:flex;align-items:center;gap:8px}.box h2.t{display:flex;align-items:center;gap:8px}.box h2.t .i{color:var(--pri)}
+select,button{font:inherit}
+.hsel{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:4px 8px}
+.hsel option{color:#000}
+.btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;background:var(--pri);color:var(--on);display:inline-flex;align-items:center;gap:6px}
+.btn .i{width:18px;height:18px}
+.btn.alt{background:var(--pri2);color:var(--pri)}
+.btn.gold{background:var(--gold);color:#222}
+main{max-width:900px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,var(--g2,#2f7bc4),var(--g1,#134f8a));color:#fff;border-radius:20px;padding:34px 22px;border:1px solid #ffffff2e;box-shadow:0 20px 50px #0006;transition:background .6s}
+.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0 0 14px;opacity:.92}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.alt{background:#fff;color:#134f8a}
+.logos{display:flex;gap:10px;overflow-x:auto;padding:12px 0}
+.logo{flex:0 0 auto;width:64px;height:64px;border-radius:50%;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;color:var(--pri);cursor:pointer}
+.logo .i{width:28px;height:28px}
+h3{margin:18px 0 8px;color:#fff;text-shadow:0 1px 8px #0008}
+.cat,.co,.logo{background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s;border-color:#ffffff30}
+.cat:hover,.logo:hover{transform:translateY(-4px)}.co{transition:transform .12s,box-shadow .2s}.co:hover{box-shadow:0 12px 30px #0006}
+.box h3{color:var(--pri);text-shadow:none}footer{color:#cfd9e6}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}.ly{transform:none!important}}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;color:var(--tx);font-size:13px}
+.cat .ci{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pri2);color:var(--pri);margin:0 auto 6px}.cat .ci .i{width:24px;height:24px}.cat.on .ci{background:#ffffff2e;color:var(--on)}
+.cat.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.co{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.co .ic{width:52px;height:52px;border-radius:14px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}.co .ic .i{width:26px;height:26px}
+.co b{display:block}.co small{color:var(--mut)}
+.pct{margin-inline-start:auto;background:var(--gold);color:#222;border-radius:8px;padding:2px 8px;font-weight:700}
+.pct.lock{background:var(--pri2);color:var(--mut)}.pct .i{width:16px;height:16px;vertical-align:middle}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal.show{display:flex}
+.box{background:var(--card);border-radius:16px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.box h2{margin:0 0 4px;color:var(--pri)}
+input{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;margin:5px 0;background:var(--bg);color:var(--tx);font:inherit}
+.gifts label{display:block;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.gifts input{width:auto;margin-inline-end:8px}
+.note{background:var(--pri2);border-radius:10px;padding:10px;font-size:13px;margin-top:10px}
+.qr{display:grid;place-items:center;gap:6px;margin-top:10px;text-align:center}
+.mem{font-weight:700;letter-spacing:2px;color:var(--pri)}
+.bar{display:flex;justify-content:space-between;align-items:center}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+.err{color:#c0392b;font-size:13px;min-height:18px}
+.tag{border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}.tag.active,.tag.ok{background:#d9f3e3;color:#16703a}.tag.used{background:var(--pri2);color:var(--mut)}.tag.expired{background:#fbe0dc;color:#a52a1d}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:8px 0}
+.note.err2{background:#fbe0dc;color:#a52a1d}.note.ok2{background:#d9f3e3;color:#16703a}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <h1><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>عروض وخصومات المشتركين</h1>
+  <div class="row" style="align-items:center">
+    <select class="hsel" id="city"><option value="all">كل المدن</option><option>المدينة الأولى</option><option>حلب</option></select>
+    <button class="btn alt" id="acc" onclick="openLogin()">دخول</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h2 id="ht">وفّر على مدار العام</h2>
+    <p id="hp">خصومات وهدايا حصرية لدى أفضل المحال والخدمات.</p>
+    <div class="row">
+      <button class="btn alt" onclick="go()">دخول مجاني</button>
+      <button class="btn gold" onclick="openLogin()">دخول للمشتركين</button>
+    </div>
+  </section>
+  <div class="logos" id="logos"></div>
+  <h3>الفئات</h3>
+  <div class="cats" id="cats"></div>
+  <h3 id="ttl">كل الشركات</h3>
+  <div class="list" id="list"></div>
+</main>
+<footer><button class="btn alt" onclick="verifyUI()">وضع الشركة: التحقق من رمز QR</button><br><br>قريباً: واجهة حلب وغير المدن</footer>
+
+<div class="modal" id="m1"><div class="box" id="b1"></div></div>
+
+<script>
+var CATS=[["all","🛍️","الكل"],["food","🍽️","مطاعم وكافيهات"],["shop","👗","بوتيك وألبسة"],["books","📚","مكتبات ودور نشر"],["beauty","💈","صالونات"],["travel","🏨","فنادق"],["home","🏠","عقارات"],["serv","🚚","توصيل ونقل"],["med","🚑","خدمات طبية"],["fin","💸","حوالات وخدمات"],["gift","🎁","هدايا"]];
+var CO=[
+["مطعم الياسمين","food","🍽️",15,"المدينة الأولى","شارع الجلاء، قرب الساحة","خصم على الفاتورة كاملة",["حلوى مجانية","مشروب مجاني"]],
+["كافيه البن","food","☕",10,"حلب","الحمراء، مقابل المكتبة","خصم على المشروبات الساخنة",["قطعة كيك","كوب إضافي"]],
+["بوتيك لمسة","shop","👗",20,"المدينة الأولى","السوق التجاري","خصم على كل القطع",["قسيمة 5 آلاف","وشاح هدية"]],
+["مكتبة المعرفة","books","📚",12,"المدينة الأولى","شارع الجامعة","خصم على الكتب والقرطاسية",["دفتر ملاحظات"]],
+["صالون الأناقة","beauty","💈",25,"حلب","العزيزية","خصم على القص والعناية",["جلسة عناية","منتج شعر"]],
+["فندق الواحة","travel","🏨",18,"المدينة الأولى","الكورنيش","خصم على الإقامة والمطعم",["وجبة فطور","ليلة إضافية بنصف السعر"]],
+["عقارات الأمل","home","🏠",5,"المدينة الأولى","شارع الثورة","خصم على عمولة الوساطة",["استشارة مجانية"]],
+["توصيل سريع","serv","🚚",30,"حلب","اتصال مباشر","خصم على أجور التوصيل",["توصيلة مجانية"]],
+["إسعاف الحياة","med","🚑",15,"المدينة الأولى","خط ساخن 24 ساعة","خصم على الخدمات الإسعافية",["فحص مجاني"]],
+["حوالات النور","fin","💸",20,"المدينة الأولى","فروع متعددة","خصم على رسوم التحويل",["تحويل أول بلا رسوم"]],
+["هدايا وأفكار","gift","🎁",10,"حلب","السوق القديم","خصم على التغليف والهدايا",["بطاقة إهداء","كيس هدايا"]]
+];
+var user=null,cat="all",gifts={};
+var P={
+all:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+coffee:'<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+shop:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+books:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+beauty:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>',
+travel:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+serv:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+med:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h5.27"/>',
+fin:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+qr:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h1M18 21h3v-4"/>'};
+function IC(k){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||P.all)+'</svg>'}
+function CI(c){return IC(c[0].indexOf("كافيه")==0?"coffee":c[1])}
+var $=function(i){return document.getElementById(i)};
+function cur(){return $("city").value}
+function render(){
+  $("cats").innerHTML=CATS.map(function(c){return '<button class="cat'+(c[0]==cat?' on':'')+'" onclick="setCat(\''+c[0]+'\')"><span class="ci">'+IC(c[0])+'</span>'+c[2]+'</button>'}).join("");
+  var L=CO.map(function(c,i){return [c,i]}).filter(function(p){return (cat=="all"||p[0][1]==cat)&&(cur()=="all"||p[0][4]==cur())});
+  $("list").innerHTML=L.length?L.map(function(p){var c=p[0];return '<div class="co" onclick="openCo('+p[1]+')"><div class="ic">'+CI(c)+'</div><div><b>'+c[0]+'</b><small>'+c[4]+'</small></div><span class="pct'+(user?'':' lock')+'">'+(user?c[3]+'٪':IC("lock"))+'</span></div>'}).join(""):'<p>لا توجد شركات مطابقة حالياً.</p>';
+  $("logos").innerHTML=CO.map(function(c,i){return '<div class="logo" onclick="openCo('+i+')" title="'+c[0]+'">'+CI(c)+'</div>'}).join("");
+  $("acc").innerHTML=IC("user");$("acc").appendChild(document.createTextNode(user?user.name:"دخول"));
+}
+function setCat(c){cat=c;theme(c);$("ttl").textContent=c=="all"?"كل الشركات":CATS.filter(function(x){return x[0]==c})[0][2];render()}
+function go(){$("list").scrollIntoView({behavior:"smooth"})}
+function show(h){$("b1").innerHTML=h;$("m1").classList.add("show");tick()}
+function hide(){clearInterval(tmr);$("b1").innerHTML="";$("m1").classList.remove("show")}
+$("m1").addEventListener("click",function(e){if(e.target.id=="m1")hide()});
+$("city").addEventListener("change",render);
+function openLogin(){
+  if(user){show('<div class="bar"><h2>حسابي</h2><button class="btn alt" onclick="hide()">إغلاق</button></div><p>مرحباً '+user.name+'</p><div class="mem">رقم العضوية: '+user.mem+'</div><p style="color:var(--mut)">ينتهي الاشتراك: ١٢ شهراً من تاريخ التفعيل</p><div class="row"><button class="btn" onclick="myReqs()">طلباتي</button><button class="btn alt" onclick="logout()">تسجيل الخروج</button></div>');return}
+  show('<div class="bar"><h2>دخول المشتركين</h2><button class="btn alt" onclick="hide()">إغلاق</button></div><input id="u" placeholder="اسم المستخدم" autocomplete="username"><input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password"><div class="err" id="e"></div><button class="btn" onclick="login()">دخول</button><div class="note">نسخة تجريبية: أدخل أي اسم مستخدم وكلمة مرور لتجربة حساب مشترك.</div>');
+}
+function login(){
+  var u=$("u").value.trim(),p=$("p").value;
+  if(!u||!p){$("e").textContent="يرجى إدخال اسم المستخدم وكلمة المرور.";return}
+  var n=0;for(var i=0;i<u.length;i++)n=(n*31+u.charCodeAt(i))%90000;
+  user={name:u.replace(/[<>&"']/g,""),mem:"M-"+(10000+n)};hide();render();
+}
+function logout(){user=null;gifts={};hide();render()}
+function qr(s){
+  try{
+    var q=qrcode(0,"M");q.addData(s);q.make();
+    var n=q.getModuleCount(),m=4,t=n+m*2,cells="";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))cells+='<rect x="'+(c+m)+'" y="'+(r+m)+'" width="1.02" height="1.02"/>';
+    return '<svg width="168" height="168" viewBox="0 0 '+t+' '+t+'" role="img" aria-label="رمز QR" shape-rendering="crispEdges" style="border-radius:10px"><rect width="'+t+'" height="'+t+'" fill="#fff"/><g fill="#000">'+cells+'</g></svg>';
+  }catch(e){return '<div class="err">تعذر توليد رمز QR</div>'}
+}
+function qrOld(s){
+  var h=0,cells="";for(var i=0;i<s.length;i++)h=(h*131+s.charCodeAt(i))>>>0;
+  for(var y=0;y<11;y++)for(var x=0;x<11;x++){
+    var f=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);
+    h=(h*1103515245+12345)>>>0;
+    if(f||(h>>>16)%2)cells+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+  }
+  return '<svg width="120" height="120" viewBox="0 0 11 11" fill="currentColor" role="img" aria-label="رمز QR">'+cells+'</svg>';
+}
+function openCo(i){curCo=i;
+  var c=CO[i],h=banner(c[1])+'<div class="bar"><h2 class="t">'+CI(c)+c[0]+'</h2><button class="btn alt" onclick="hide()">إغلاق</button></div><p class="inl" style="color:var(--mut);margin:0">'+IC("pin")+c[4]+' · '+c[5]+'</p>';
+  if(!user){
+    h+='<div class="note inl">'+IC("lock")+'نسبة الحسم والهدايا ورمز العضوية متاحة للمشتركين فقط. أنت تتصفح بدخول مجاني.</div><div style="margin-top:12px"><button class="btn gold" onclick="openLogin()">دخول للمشتركين</button></div>';
+  }else{
+    h+='<h3>نسبة الحسم الثابتة</h3><div style="font-size:34px;font-weight:700;color:var(--gold)">'+c[3]+'٪</div><div>'+c[6]+'</div><h3>هدية تحفيزية (مرة واحدة)</h3><div class="gifts">';
+    h+=c[7].map(function(g,k){var used=gifts[i];return '<label><input type="radio" name="g" '+(used!=null?'disabled ':'')+(used===k?'checked ':'')+'onchange="pick('+i+','+k+')">'+g+'</label>'}).join("")+'</div>';
+    h+='<div class="note">'+(gifts[i]!=null?'تم اختيار هديتك، وسقطت بقية الخيارات.':'اختر هدية واحدة فقط؛ بعد الاختيار تفقد الخيارات الأخرى.')+'</div>';
+    h+=reqBlock(i);
+  }
+  show(h);
+}
+function pick(i,k){gifts[i]=k;openCo(i)}
+var G={all:["#0b2a4a","#1d5f9e"],food:["#4a1608","#d0661e"],shop:["#3d0f3a","#c0388a"],books:["#2b1a0c","#9a6a33"],beauty:["#2a0f3a","#d4577f"],travel:["#06172e","#25589c"],home:["#0e2a22","#2f8f6b"],serv:["#0a2540","#1e88c9"],med:["#4a0d14","#d64545"],fin:["#0b3320","#2fa066"],gift:["#3a0d4a","#e0507a"]};
+var HT={all:["وفّر على مدار العام","خصومات وهدايا حصرية لدى أفضل المحال والخدمات."],food:["لذّة بسعر أقل","خصومات على المطاعم والكافيهات لمشتركينا."],shop:["أناقة بخصم دائم","عروض البوتيكات ومحال الألبسة."],books:["اقرأ أكثر ووفّر أكثر","خصومات على الكتب والقرطاسية ودور النشر."],beauty:["إطلالتك تستحق الأفضل","عروض الصالونات الرجالية والنسائية."],travel:["إقامة فاخرة بخصم المشتركين","أفضل الفنادق بعروض حصرية."],home:["بيتك القادم أقرب","خصومات خدمات العقارات والوساطة."],serv:["وصول أسرع وأوفر","خدمات التوصيل والنقل الداخلي."],med:["صحتك أولاً","خدمات إسعافية وطبية بخصم."],fin:["حوّل بأقل الرسوم","حوالات مالية وخدمات إلكترونية."],gift:["هدية تفرح من تحب","أفكار هدايا بخصومات وهدايا إضافية."]};
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function ico(k,x,y,z,o,r,t){return '<svg class="fl" style="left:'+x+'%;top:'+y+'%;width:'+z+'px;height:'+z+'px;opacity:'+o+';rotate:'+r+'deg;animation-delay:-'+t+'s" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">'+(P[k]||P.all)+'</svg>'}
+function sky(k){var r=rnd(7),x=0,o="",w,h,y,xx;
+  while(x<1200){w=40+r()*70;h=(k=="home"?70:130)+r()*(k=="travel"?250:110);o+='<rect x="'+x+'" y="'+(500-h)+'" width="'+w+'" height="'+h+'" fill="rgba(4,10,24,.6)"/>';
+    for(y=500-h+14;y<486;y+=22)for(xx=x+8;xx<x+w-10;xx+=16)if(r()>.6)o+='<rect x="'+xx+'" y="'+y+'" width="6" height="9" fill="'+(k=="travel"?"#ffd36b":"#cfe9ff")+'" opacity=".8"/>';
+    x+=w+4}
+  return '<svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;bottom:7%;width:100%;height:55%">'+o+'</svg>'}
+function scene(k){
+  var g=G[k]||G.all,r=rnd(k.length*97+3),ks=k=="all"?["food","shop","books","beauty","travel","gift"]:[k],a="",b="",c="",i;
+  for(i=0;i<5;i++)a+='<div class="orb" style="left:'+(r()*90)+'%;top:'+(r()*80)+'%;width:'+(220+r()*200)+'px;height:'+(220+r()*200)+'px;background:'+(i%2?g[1]:"#fff")+';opacity:'+(i%2?.35:.07)+'"></div>';
+  if(k=="travel"||k=="all"){for(i=0;i<45;i++)a+='<i style="position:absolute;left:'+r()*100+'%;top:'+r()*60+'%;width:2px;height:2px;border-radius:50%;background:#fff;opacity:'+(.3+r()*.6)+'"></i>';a+='<div class="orb" style="right:12%;top:8%;width:90px;height:90px;background:#ffe9a8;opacity:.85;filter:blur(2px)"></div>'}
+  if(k=="beauty")a+='<svg style="position:absolute;right:8%;top:12%;width:340px;height:460px;opacity:.5" viewBox="0 0 340 460"><ellipse cx="170" cy="230" rx="150" ry="215" fill="rgba(255,255,255,.07)" stroke="#f6c9d8" stroke-width="5"/><path d="M90 140q40-60 110-40" stroke="#fff" stroke-opacity=".5" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';
+  if(k=="travel"||k=="home"||k=="serv")b=sky(k);
+  for(i=0;i<7;i++)b+=ico(ks[i%ks.length],r()*90,r()*80,120+r()*140,.05,r()*50-25,r()*9);
+  for(i=0;i<6;i++)c+=ico(ks[i%ks.length],r()*92,r()*85,50+r()*70,.08,r()*60-30,r()*9);
+  return '<div class="g"></div><div class="ly" style="--d:12">'+a+'</div><div class="ly" style="--d:30">'+b+'</div><div class="ly" style="--d:60">'+c+'</div>';
+}
+function theme(k){
+  var bg=$("bg"),n=document.createElement("div"),R=document.documentElement.style,g=G[k]||G.all,t=HT[k]||HT.all;
+  n.className="sc";n.style.cssText="--a:"+g[0]+";--b:"+g[1];n.innerHTML=scene(k);bg.appendChild(n);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add("on")})});
+  setTimeout(function(){while(bg.children.length>1)bg.removeChild(bg.firstChild)},1000);
+  R.setProperty("--g1",g[0]);R.setProperty("--g2",g[1]);
+  $("ht").textContent=t[0];$("hp").textContent=t[1];try{set3d(k)}catch(e){}
+}
+function banner(k){var g=G[k]||G.all,r=rnd(k.length*31),o="";for(var i=0;i<5;i++)o+=IC(k).replace('class="i"','class="i" style="width:'+(40+r()*60)+'px;height:'+(40+r()*60)+'px;left:'+(r()*88)+'%;top:'+(r()*60)+'%;rotate:'+(r()*40-20)+'deg"');return '<div class="ban" style="--a:'+g[0]+';--b:'+g[1]+'">'+o+'</div>'}
+document.addEventListener("pointermove",function(e){var b=$("bg");b.style.setProperty("--mx",(e.clientX/innerWidth-.5)*2);b.style.setProperty("--my",(e.clientY/innerHeight-.5)*2)});
+$("list").addEventListener("pointermove",function(e){var c=e.target.closest(".co");if(!c)return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="perspective(600px) rotateY("+(-x*10)+"deg) rotateX("+(y*10)+"deg) translateY(-3px)"});
+$("list").addEventListener("pointerout",function(e){var c=e.target.closest(".co");if(c)c.style.transform=""});
+var R3=null,S3,C3,cur3=null,T3={s:1,k:"all"},mx=0,my=0,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function mt(c,m,r,e){return new THREE.MeshStandardMaterial({color:c,metalness:m==null?.3:m,roughness:r==null?.45:r,emissive:e||0,emissiveIntensity:e?.8:0})}
+function ad(g,o,x,y,z){o.position.set(x,y,z);g.add(o);return o}
+function bx(g,w,h,d,x,y,z,m){return ad(g,new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m),x,y,z)}
+function cy(g,a,b,h,x,y,z,m,s){return ad(g,new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,s||40),m),x,y,z)}
+function tr(g,R,r,x,y,z,m){return ad(g,new THREE.Mesh(new THREE.TorusGeometry(R,r,16,56),m),x,y,z)}
+function sp(g,r,x,y,z,m){return ad(g,new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m),x,y,z)}
+var B={
+travel:function(g){
+  var cv=document.createElement("canvas"),x,i,j;cv.width=128;cv.height=512;x=cv.getContext("2d");x.fillStyle="#15233a";x.fillRect(0,0,128,512);
+  for(i=0;i<8;i++)for(j=0;j<32;j++){x.fillStyle=Math.random()>.35?"#ffd27a":"#2a3a56";x.fillRect(8+i*15,6+j*15.5,9,10)}
+  var t=new THREE.CanvasTexture(cv),m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.9,roughness:.5});
+  bx(g,2.2,6,2.2,0,0,0,m);bx(g,1.4,1.6,1.4,0,3.8,0,mt(0x1b2d4d,.6,.3));cy(g,.05,.05,1.5,0,5.4,0,mt(0xffffff,.8,.2),8);
+  bx(g,1.6,3.2,1.6,-2.1,-1.4,.4,m);bx(g,1.4,2.4,1.4,2,-1.8,-.3,m);bx(g,7,.2,4,0,-3.1,0,mt(0x0d1a2e,.2,.8));
+  sp(g,.45,-3.4,4.2,-2.5,new THREE.MeshBasicMaterial({color:0xfff1c1}));
+},
+home:function(g){var w=mt(0xf2efe8,.1,.7),ro=new THREE.Mesh(new THREE.ConeGeometry(2.4,1.4,4),mt(0xb5472f,.1,.6)),i;
+  bx(g,3,2,2.4,0,-1,0,w);ro.rotation.y=Math.PI/4;ro.scale.set(1.15,1,.95);ad(g,ro,0,.7,0);
+  bx(g,.6,1.1,.1,.5,-1.45,1.21,mt(0x6b3f23));bx(g,.7,.6,.1,-.8,-.9,1.21,mt(0x8fd0ff,.8,.1,0x2b6ea3));bx(g,.4,1.1,.4,.9,1.2,-.3,w);bx(g,7,.2,5,0,-2.1,0,mt(0x2f8f6b,0,.9));
+  for(i=0;i<3;i++){cy(g,.06,.06,.7,-3+i*.9,-1.65,2,mt(0x5b3a1e),8);sp(g,.4,-3+i*.9,-1,2,mt(0x2f9e5b,0,.8))}
+},
+beauty:function(g){var go=mt(0xd4af37,.9,.25),s=new THREE.Group(),m=mt(0xe8e8f0,1,.15);
+  tr(g,2,.14,0,.4,0,go);ad(g,new THREE.Mesh(new THREE.CircleGeometry(1.95,48),mt(0xcfe6ff,1,.05)),0,.4,-.02);
+  cy(g,.12,.18,2,0,-1.9,0,go);cy(g,.8,.9,.2,0,-3,0,go);
+  [1,-1].forEach(function(d){bx(s,.14,2,.06,0,.6,0,m).rotation.z=d*.16;tr(s,.3,.07,d*.62,-.8,0,mt(0xf6c9d8,.9,.2))});
+  s.position.set(2.8,-1.2,.8);s.rotation.z=.4;g.add(s);
+},
+food:function(g){var p=mt(0xf4f4f4,.2,.3),go=mt(0xd4af37,.9,.25),d=new THREE.Mesh(new THREE.SphereGeometry(1.8,48,24,0,Math.PI*2,0,Math.PI/2),mt(0xc9ced6,1,.12));
+  cy(g,2.2,1.6,.2,0,-1.2,0,p);tr(g,2,.08,0,-1.08,0,go).rotation.x=Math.PI/2;ad(g,d,0,-1.05,0);sp(g,.2,0,.8,0,go);
+},
+shop:function(g){[[0xc0388a,0,0,1.4],[0x1f3a5f,-1.8,-.3,1.1],[0xe8c27a,1.9,-.4,1]].forEach(function(a){var s=a[3];bx(g,1.6*s,2*s,.8*s,a[1],a[2],0,mt(a[0],.1,.5));tr(g,.38*s,.04,a[1],a[2]+1.05*s,0,mt(0xffffff,.3,.4))})},
+books:function(g){var c=[0x8a4b2a,0x1f5f8b,0x2f7f4f,0xb8902f,0x6a2f6f,0xa83a3a],y=-2.4;
+  c.forEach(function(k,i){var h=.45+(i%3)*.08,b=bx(g,3.2-i*.12,h,2.2,i%2?.15:-.15,y+h/2,0,mt(k,.1,.7));b.rotation.y=(i-2.5)*.08;y+=h})},
+serv:function(g){
+  bx(g,3,1.8,1.6,-.6,0,0,mt(0xf2f4f7,.2,.5));bx(g,1.2,1.3,1.5,1.6,-.25,0,mt(0x1e88c9,.3,.4));bx(g,.05,.6,1.1,2.2,0,0,mt(0x9fd6ff,.9,.1));
+  [[-1.4,.8],[-1.4,-.8],[1.5,.8],[1.5,-.8]].forEach(function(p){cy(g,.45,.45,.35,p[0],-1,p[1],mt(0x15181d,0,.9),24).rotation.x=Math.PI/2});bx(g,8,.1,3,0,-1.45,0,mt(0x22303f,0,.9))},
+med:function(g){var m=mt(0xff4d5a,.2,.35,0x7a1020);bx(g,1,3.2,.7,0,0,0,m);bx(g,3.2,1,.7,0,0,0,m);tr(g,2.4,.07,0,0,0,mt(0xffffff,.5,.3))},
+fin:function(g){var go=mt(0xf1c232,1,.25);[[-1.7,5],[0,8],[1.7,4]].forEach(function(a){for(var k=0;k<a[1];k++)cy(g,.8,.8,.18,a[0]+(k%2)*.05,-2.2+k*.2,0,go,48)});cy(g,.8,.8,.18,0,.4,1.4,go,48).rotation.x=Math.PI/2},
+gift:function(g){var r=mt(0xffd54a,.6,.3);[[0xe0507a,0,-1.2,2.2],[0x4a8cff,-2.2,-1.7,1.5]].forEach(function(a){var s=a[3],y=a[2];
+  bx(g,s,s,s,a[1],y,0,mt(a[0],.2,.5));bx(g,.25*s,s+.02,s+.02,a[1],y,0,r);bx(g,s+.02,s+.02,.25*s,a[1],y,0,r);
+  tr(g,.3*s,.07*s,a[1]-.3*s,y+s/2+.2*s,0,r).rotation.y=1.2;tr(g,.3*s,.07*s,a[1]+.3*s,y+s/2+.2*s,0,r).rotation.y=-1.2})},
+all:function(g){[["gift",-2.4],["fin",0],["shop",2.4]].forEach(function(p){var s=new THREE.Group();B[p[0]](s);s.scale.setScalar(.38);s.position.x=p[1];g.add(s)})}
+};
+function size3(){var w=innerWidth,h=innerHeight;R3.setSize(w,h,false);C3.aspect=w/h;C3.updateProjectionMatrix()}
+function init3(){
+  if(R3)return true;if(!window.THREE)return false;
+  try{R3=new THREE.WebGLRenderer({canvas:$("gl"),alpha:true,antialias:true})}catch(e){R3=null;return false}
+  R3.setPixelRatio(Math.min(devicePixelRatio,2));S3=new THREE.Scene();C3=new THREE.PerspectiveCamera(40,1,.1,100);C3.position.set(0,1.2,11);
+  S3.add(new THREE.HemisphereLight(0xffffff,0x223355,.9));
+  var d=new THREE.DirectionalLight(0xffffff,1.1);d.position.set(4,8,6);S3.add(d);
+  T3.pt=new THREE.PointLight(0xffffff,1.5,40);T3.pt.position.set(-4,2,5);S3.add(T3.pt);
+  size3();addEventListener("resize",size3);loop3();return true;
+}
+function set3d(k){
+  if(!init3())return;
+  if(cur3){S3.remove(cur3);cur3.traverse(function(o){if(o.geometry)o.geometry.dispose()})}
+  var g=new THREE.Group();(B[k]||B.all)(g);cur3=g;S3.add(g);T3.s=0;T3.k=k;T3.pt.color.set((G[k]||G.all)[1]);
+}
+function loop3(){
+  requestAnimationFrame(loop3);if(!cur3)return;
+  var t=RM?0:performance.now()/1000,a=innerWidth/innerHeight,e;
+  T3.s=Math.min(1,T3.s+.03);e=1-Math.pow(1-T3.s,3);
+  cur3.scale.setScalar(Math.max(.01,(a>1?1:.7)*e*(T3.k=="travel"?.72:T3.k=="home"?.9:1)));
+  cur3.position.set(a>1.5?-4.6:a>1?-3.4:0,(a>1?0:3.2)+Math.sin(t)*.15,0);
+  cur3.rotation.y=t*.25+mx*.8;cur3.rotation.x=my*.25;
+  C3.position.x+=(mx*1.2-C3.position.x)*.05;C3.position.y+=(1.2-my*.8-C3.position.y)*.05;C3.lookAt(0,0,0);R3.render(S3,C3);
+}
+document.addEventListener("pointermove",function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+theme("all");
+var reqs=[],curCo=-1,tmr=null,giftSent={},EXP=600000;
+function st(r){if(r.status=="used")return "used";return Date.now()>r.exp?"expired":"active"}
+function actReq(i){for(var k=reqs.length-1;k>=0;k--)if(reqs[k].co==i&&st(reqs[k])=="active")return reqs[k];return null}
+function newReq(i){
+  var a=new Uint8Array(4);crypto.getRandomValues(a);
+  var code="R"+Array.prototype.map.call(a,function(b){return ("0"+b.toString(16)).slice(-2)}).join("").toUpperCase();
+  var g=gifts[i],gl=null;
+  if(g!=null&&!giftSent[i]){giftSent[i]=1;gl=CO[i][7][g]}
+  reqs.push({id:code,co:i,mem:user.mem,gift:gl,exp:Date.now()+EXP,status:"active"});
+  openCo(i);
+}
+function reqBlock(i){
+  var r=actReq(i);
+  if(!r)return '<div class="qr"><div class="mem">'+user.mem+'</div><button class="btn gold" onclick="newReq('+i+')">'+IC("qr")+'طلب الاستفادة من العرض</button><small style="color:var(--mut)">يُنشأ رمز QR جديد لكل طلب، فعّال ١٠ دقائق ولمرة واحدة فقط</small></div>';
+  return '<div class="qr">'+qr("REQ:"+r.id+";MEMBER:"+user.mem+";CO:"+i)+'<div class="mem" dir="ltr">'+r.id+'</div><div class="tag ok">فعّال · ينتهي بعد <span id="cd"></span></div>'+(r.gift?'<small>الهدية: '+r.gift+'</small>':'')+'<small style="color:var(--mut)">اعرض الرمز لدى الشركة؛ يُلغى تلقائياً بعد الاستخدام</small></div>';
+}
+function tick(){
+  clearInterval(tmr);if(!$("cd"))return;
+  var r=curCo>=0&&actReq(curCo);if(!r)return;
+  var f=function(){var el=$("cd");if(!el){clearInterval(tmr);return}var s=Math.max(0,Math.round((r.exp-Date.now())/1000));el.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);if(s<=0){clearInterval(tmr);openCo(curCo)}};
+  f();tmr=setInterval(f,1000);
+}
+function myReqs(){
+  var h='<div class="bar"><h2>طلباتي</h2><button class="btn alt" onclick="hide()">إغلاق</button></div>',L=reqs.slice().reverse(),T={active:"فعّال",used:"تم الاستخدام",expired:"منتهي"};
+  h+=L.length?L.map(function(r){var s=st(r);return '<div class="rq"><div><b>'+CO[r.co][0]+'</b><br><small dir="ltr">'+r.id+(r.gift?' · '+r.gift:'')+'</small></div><span class="tag '+s+'">'+T[s]+'</span></div>'}).join(""):'<p>لا توجد طلبات بعد.</p>';
+  show(h);
+}
+function verifyUI(){
+  show('<div class="bar"><h2 class="t">'+IC("qr")+'تحقق الشركة</h2><button class="btn alt" onclick="hide()">إغلاق</button></div><p style="color:var(--mut)">أدخل الرمز المكتوب تحت الـ QR، أو الصق نص الرمز بعد مسحه بالكاميرا.</p><input id="vc" placeholder="R1A2B3C4D" dir="ltr"><div id="vr"></div><button class="btn" onclick="verify()">تحقق</button>');
+}
+function verify(){
+  var m=$("vc").value.toUpperCase().match(/R[0-9A-F]{8}/),r=null,o=$("vr");
+  if(m)reqs.forEach(function(x){if(x.id==m[0])r=x});
+  if(!r){o.innerHTML='<div class="note err2">رمز غير صالح: لا يوجد طلب بهذا الرمز.</div>';return}
+  var s=st(r);
+  if(s=="active")o.innerHTML='<div class="note"><b>'+CO[r.co][0]+'</b><br>العضو: '+r.mem+'<br>الحسم: '+CO[r.co][3]+'٪'+(r.gift?'<br>الهدية: '+r.gift:'')+'<br><button class="btn gold" style="margin-top:8px" onclick="redeem(\''+r.id+'\')">تأكيد الاستفادة</button></div>';
+  else o.innerHTML='<div class="note err2">'+(s=="used"?"هذا الرمز استُخدم سابقاً.":"انتهت صلاحية هذا الرمز.")+'</div>';
+}
+function redeem(id){reqs.forEach(function(x){if(x.id==id&&st(x)=="active")x.status="used"});$("vr").innerHTML='<div class="note ok2">تم تأكيد الاستفادة، وأُلغي الرمز.</div>'}
+render();
+</script>
+</body>
+</html>
